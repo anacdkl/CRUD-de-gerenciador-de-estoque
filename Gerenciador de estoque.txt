@@ -1,0 +1,126 @@
+
+Gerenciador de estoque
+
+package gerenciador.estoque;
+
+public class Produto {
+
+    String nome;
+    int quantidade;
+    double preco;
+    String categoria;
+
+    public Produto(String nome, int quantidade, double preco) {
+        this.nome = nome;
+        this.quantidade = quantidade;
+        this.preco = preco;
+        this.categoria = "Sem categoria";
+    }
+}
+
+package gerenciador.estoque;
+
+import java.util.Scanner;
+
+public class GerenciadorEstoque {
+
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        Produto[] produtos = new Produto[3];
+
+        int opcao = -1;
+
+        do {
+            System.out.println("\n=== GERENCIADOR DE ESTOQUE ===");
+            System.out.println("1. Produto");
+            System.out.println("2. Categorias");
+            System.out.println("3. Relatório");
+            System.out.println("0. Sair");
+
+            System.out.print("Digite uma opção: ");
+            opcao = sc.nextInt();
+
+            // Cadastro de produtos
+            if (opcao == 1) {
+
+                for (int i = 0; i < produtos.length; i++) {
+
+                    if (produtos[i] == null) {
+
+                        sc.nextLine();
+
+                        System.out.print("Qual o nome do seu produto? ");
+                        String nome = sc.nextLine();
+
+                        System.out.print("Qual a quantidade do seu produto? ");
+                        int quantidade = sc.nextInt();
+
+                        System.out.print("Qual o preço do seu produto? ");
+                        double preco = sc.nextDouble();
+
+                        produtos[i] = new Produto(nome, quantidade, preco);
+
+                        System.out.println("Produto cadastrado com sucesso!");
+                    } else {
+                        System.out.println("Posição " + (i + 1) + " já cadastrada.");
+                    }
+                }
+            }
+
+            // Cadastro de categoria
+            if (opcao == 2) {
+
+                System.out.println("\nProdutos cadastrados:");
+
+                for (int i = 0; i < produtos.length; i++) {
+                    if (produtos[i] != null) {
+                        System.out.println((i + 1) + " - " + produtos[i].nome);
+                    }
+                }
+
+                System.out.print("Digite o número do produto: ");
+                int escolha = sc.nextInt();
+                sc.nextLine();
+
+                if (escolha >= 1
+                        && escolha <= produtos.length
+                        && produtos[escolha - 1] != null) {
+
+                    System.out.print("Digite a categoria: ");
+                    String categoria = sc.nextLine();
+
+                    produtos[escolha - 1].categoria = categoria;
+
+                    System.out.println("Categoria cadastrada com sucesso!");
+                } else {
+                    System.out.println("Produto inválido!");
+                }
+            }
+
+            // Relatório
+            if (opcao == 3) {
+
+                System.out.println("\n=== RELATÓRIO DE PRODUTOS ===");
+
+                for (int i = 0; i < produtos.length; i++) {
+
+                    if (produtos[i] != null) {
+
+                        System.out.println("Nome: " + produtos[i].nome);
+                        System.out.println("Quantidade: " + produtos[i].quantidade);
+                        System.out.println("Preço: R$ " + produtos[i].preco);
+                        System.out.println("Categoria: " + produtos[i].categoria);
+                        System.out.println("---------------------");
+                    }
+                }
+            }
+
+        } while (opcao != 0);
+
+        System.out.println("Retornando ao menu principal");
+        sc.close();
+    }
+}
+
